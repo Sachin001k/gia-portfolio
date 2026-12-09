@@ -1,11 +1,27 @@
 {
+  "functions": {
+    "api/render.js": { "includeFiles": "templates/**" }
+  },
+  "redirects": [
+    { "source": "/index.html", "destination": "/", "permanent": true },
+    { "source": "/bridge-community.html", "destination": "/bridge-community", "permanent": true },
+    { "source": "/research-work.html", "destination": "/research-work", "permanent": true },
+    { "source": "/percepta.html", "destination": "/percepta", "permanent": true },
+    { "source": "/work-experience.html", "destination": "/work-experience", "permanent": true },
+    { "source": "/contact.html", "destination": "/contact", "permanent": true },
+    { "source": "/templates/:path*", "destination": "/", "permanent": false }
+  ],
   "rewrites": [
-    { "source": "/", "destination": "/index.html" },
-    { "source": "/bridge-community", "destination": "/bridge-community.html" },
-    { "source": "/research-work", "destination": "/research-work.html" },
-    { "source": "/percepta", "destination": "/percepta.html" },
-    { "source": "/work-experience", "destination": "/work-experience.html" },
-    { "source": "/contact", "destination": "/contact.html" },
-    { "source": "/:path*", "destination": "/:path*.html" }
+    { "source": "/", "destination": "/api/render?page=home" },
+    { "source": "/index", "destination": "/api/render?page=home" },
+    { "source": "/bridge-community", "destination": "/api/render?page=bridge" },
+    { "source": "/research-work", "destination": "/api/render?page=research" },
+    { "source": "/percepta", "destination": "/api/render?page=percepta" },
+    { "source": "/work-experience", "destination": "/api/render?page=work" },
+    { "source": "/contact", "destination": "/api/render?page=contact" },
+    { "source": "/admin", "destination": "/admin.html" }
+  ],
+  "headers": [
+    { "source": "/admin(.*)", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }, { "key": "Cache-Control", "value": "no-cache" }] }
   ]
 }

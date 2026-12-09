@@ -2,7 +2,10 @@
   "name": "gia-portfolio",
   "version": "1.0.0",
   "scripts": {
-    "dev": "node server.js"
+    "dev": "node server.js",
+    "verify": "node scripts/verify.js",
+    "build:seed": "node scripts/build-seed.js",
+    "check:live": "node scripts/check-live.js"
   },
   "devDependencies": {
     "http-server": "^14.1.1"

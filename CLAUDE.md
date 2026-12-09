@@ -175,21 +175,29 @@
 
 ```
 gia-portfolio/
-├── index.html                    (Homepage - in progress)
-├── bridge-community.html         (Bridge achievements - gallery populated)
-├── research-work.html            (Research work - needs content)
-├── percepta.html                 (Percepta project - needs content)
-├── style.css                     (Stylesheet - complete)
-├── package.json                  (Dev server config)
-├── Bridge/                       (Images folder)
-│   ├── China_ 9th World Youth Transnationals Championship/    (13 images)
-│   ├── Italy_ World Youth Team Championship/                  (3 images)
-│   ├── Poland_ 8th World Youth Transnationals/                (images)
-│   └── National Championships & Camps/                        (images)
-└── CLAUDE.md                     (This file)
+├── templates/                    Page templates (index, bridge-community, research-work,
+│                                 percepta, work-experience, contact). Editable sections are
+│                                 wrapped in <!-- cms:<id> --> markers (the fallback content).
+├── api/render.js                 Vercel function: renders a page with CMS content from Supabase
+├── api/config.js                 Public Supabase URL + anon key for the admin panel
+├── lib/render.js, lib/icons.js   Section renderers (one per section type)
+├── admin.html, admin/            Admin panel at /admin (schema.js = form fields per type)
+├── supabase/migrations/          SQL to run in Supabase (schema, seed content, add admin)
+├── supabase/README.md            Admin/CMS setup steps
+├── scripts/seed-content.js       Current content as CMS data → npm run build:seed
+├── scripts/verify.js             npm run verify: end-to-end checks
+├── server.js                     Local dev server (reads .env, mirrors vercel.json)
+├── style.css, site.js, gallery.js, reader.js
+├── images/, Bridge/, docs/       Static assets
+└── vercel.json                   Routes pages to api/render, /admin → admin.html
 ```
 
----
+### Admin panel / CMS
+- Edit content at `/admin` (Supabase Auth login; only users in `public.admin_users`).
+- Keys go in `.env` locally (`SUPABASE_URL`, `SUPABASE_ANON_KEY`, see `.env.example`) and in Vercel env vars.
+- Adding a new editable section: add markers in the template, a renderer in `lib/render.js`,
+  form fields in `admin/schema.js`, a row in `scripts/seed-content.js`, then `npm run build:seed` + `npm run verify`.
+- Saved edits go live within ~30s (edge cache). No Supabase → built-in template content is served.
 
 ## 🔗 File Status
 
